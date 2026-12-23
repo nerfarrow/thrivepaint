@@ -1,0 +1,145 @@
+# thrivePaint as a Flatpak, for any Linux distribution. Built from this checkout:
+#   flatpak-builder --user --install --force-clean build-dir flatpak/com.nerfarrow.thrivePaint.yml
+# (from the repository's top folder). FLATPAK.md says how, and what it needs.
+id: com.nerfarrow.thrivePaint
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: thrivepaint
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  # The graphics card: Vulkan for the 3D view and the slowest effects.
+  - --device=dri
+  # Open goes through the desktop's portal, but Save As is GTK's own window inside the sandbox, and a
+  # 3D model can need the files beside it (its textures).
+  - --filesystem=home
+  - --filesystem=/media
+  - --filesystem=/run/media
+  - --filesystem=/mnt
+  - --socket=cups
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib/cmake
+  - /share/cmake
+  - /share/doc
+  - /share/man
+  - '*.a'
+  - '*.la'
+modules:
+  # HEIC: GNOME's runtime has libheif without the HEVC codecs, so it opens and saves AVIF only.
+  - name: libde265
+    buildsystem: cmake-ninja
+    config-opts: [-DCMAKE_BUILD_TYPE=Release, -DCMAKE_POLICY_VERSION_MINIMUM=3.5, -DENABLE_SDL=OFF, -DENABLE_DECODER=OFF, -DENABLE_ENCODER=OFF]
+    sources:
+      - type: archive
+        url: https://github.com/strukturag/libde265/releases/download/v1.1.3/libde265-1.1.3.tar.gz
+        sha256: 554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905
+
+  - name: x265
+    buildsystem: cmake-ninja
+    subdir: source
+    config-opts: [-DCMAKE_BUILD_TYPE=Release, -DCMAKE_POLICY_VERSION_MINIMUM=3.5, -DENABLE_CLI=OFF, -DENABLE_SHARED=ON]
+    sources:
+      - type: archive
+        url: https://download.videolan.org/pub/videolan/x265/x265_4.2.tar.gz
+        sha256: 40b1ea0453e0309f0eba934e0ddf533f8f6295966679e8894e8f1c1c8d5e1210
+
+  - name: libheif
+    buildsystem: cmake-ninja
+    config-opts: [-DCMAKE_BUILD_TYPE=Release, -DCMAKE_POLICY_VERSION_MINIMUM=3.5, -DENABLE_PLUGIN_LOADING=OFF, -DWITH_LIBDE265=ON,
+                  -DWITH_X265=ON, -DWITH_DAV1D=ON, -DWITH_AOM_ENCODER=ON, -DWITH_EXAMPLES=OFF, -DWITH_GDK_PIXBUF=OFF, -DBUILD_TESTING=OFF,
+                  -DBUILD_DOCUMENTATION=OFF]
+    sources:
+      - type: archive
+        url: https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz
+        sha256: f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475
+
+  # JPEG XR: Microsoft's codec, as Debian takes it (the continued jxrlib). It has a Makefile only.
+  - name: jxrlib
+    buildsystem: simple
+    build-commands:
+      - make -j${FLATPAK_BUILDER_N_JOBS} SHARED=1
+      - install -Dm755 -t /app/lib build/libjpegxr.so build/libjxrglue.so
+      - install -d /app/include/libjxr/common /app/include/libjxr/image/x86 /app/include/libjxr/glue /app/include/libjxr/test /app/lib/pkgconfig
+      - install -m644 common/include/*.h /app/include/libjxr/common
+      - install -m644 image/x86/*.h /app/include/libjxr/image/x86
+      - install -m644 image/sys/*.h image/encode/*.h image/decode/*.h /app/include/libjxr/image
+      - install -m644 jxrgluelib/*.h /app/include/libjxr/glue
+      - install -m644 jxrtestlib/*.h /app/include/libjxr/test
+      - sed -e 's|%(DIR_INSTALL)s|/app|' -e 's|%(JXR_VERSION)s|1.4.9|' -e 's|%(JXR_ENDIAN)s||' libjxr.pc.in > /app/lib/pkgconfig/libjxr.pc
+    sources:
+      - type: git
+        url: https://github.com/mircomir/jxrlib.git
+        tag: '1.4.9'
+        commit: 10c24b9360740ed83097319629d69bb8579b7656
+
+  # Manifold cuts solids and puts them together, in parallel with TBB.
+  - name: onetbb
+    buildsystem: cmake-ninja
+    config-opts: [-DCMAKE_BUILD_TYPE=Release, -DTBB_TEST=OFF, -DTBB_EXAMPLES=OFF, -DTBB_STRICT=OFF]
+    sources:
+      - type: archive
+        url: https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.3.0.tar.gz
+        sha256: f2d7d19d8ae965723bf28d39325c29b1eee4c2f7529adbd8a5853017014e0c20
+
+  - name: manifold
+    buildsystem: cmake-ninja
+    config-opts: [-DCMAKE_BUILD_TYPE=Release, -DBUILD_SHARED_LIBS=OFF, -DMANIFOLD_PAR=ON, -DMANIFOLD_TEST=OFF, -DMANIFOLD_CBIND=OFF,
+                  -DMANIFOLD_DOWNLOADS=OFF]
+    sources:
+      - type: archive
+        url: https://github.com/elalish/manifold/releases/download/v4.0.0/manifold-4.0.0.tar.gz
+        sha256: 97d9086a644211ae4baca6e4e4fd48ad4aea0450c8e704f058a98b6350457da2
+
+  # 3D models in glTF, FBX, DAE, 3DS, Blender and others.
+  - name: assimp
+    buildsystem: cmake-ninja
+    config-opts: [-DCMAKE_BUILD_TYPE=Release, -DCMAKE_POLICY_VERSION_MINIMUM=3.5, -DASSIMP_BUILD_TESTS=OFF, -DASSIMP_BUILD_ASSIMP_TOOLS=OFF,
+                  -DASSIMP_WARNINGS_AS_ERRORS=OFF, -DASSIMP_BUILD_ZLIB=OFF, -DASSIMP_INSTALL_PDB=OFF]
+    sources:
+      - type: archive
+        url: https://github.com/assimp/assimp/archive/refs/tags/v5.4.3.tar.gz
+        sha256: 66dfbaee288f2bc43172440a55d0235dfc7bf885dda6435c038e8000e79582cb
+
+  # STEP, IGES and VRML.
+  - name: occt
+    buildsystem: cmake-ninja
+    config-opts: [-DCMAKE_BUILD_TYPE=Release, -DCMAKE_POLICY_VERSION_MINIMUM=3.5, -DBUILD_LIBRARY_TYPE=Shared, -DINSTALL_DIR_LAYOUT=Unix, -DBUILD_MODULE_Draw=OFF,
+                  -DBUILD_MODULE_DETools=OFF, -DBUILD_DOC_Overview=OFF, -DUSE_TK=OFF, -DUSE_FREEIMAGE=OFF, -DUSE_VTK=OFF, -DUSE_RAPIDJSON=OFF]
+    sources:
+      - type: archive
+        url: https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V7_8_1.tar.gz
+        sha256: 7321af48c34dc253bf8aae3f0430e8cb10976961d534d8509e72516978aa82f5
+      - type: patch
+        path: occt-freetype-tags.patch
+    # its scripts for setting up a shell to build with it, not the folder (thrivePaint's program goes there)
+    cleanup: [/bin/env.sh, /bin/custom.sh, /bin/custom_*.sh]
+
+  - name: thrivepaint
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/thrivepaint/cargo
+        # The libraries built above are in /app/lib: the C compiler looks there when it puts the programs together.
+        LIBRARY_PATH: /app/lib
+        THRIVEPAINT_OCCT_INCLUDE: /app/include/opencascade
+        THRIVEPAINT_MANIFOLD: /app
+    build-commands:
+      - cargo --offline build --release --locked
+      - install -Dm755 target/release/thrivepaint /app/bin/thrivepaint
+      - for r in read-scene read-cad join-solids; do install -Dm755 target/release/$r /app/lib/thrivepaint/$r; done
+      - install -Dm644 app/desktop/com.nerfarrow.thrivePaint.desktop /app/share/applications/com.nerfarrow.thrivePaint.desktop
+      - install -Dm644 app/desktop/com.nerfarrow.thrivePaint.svg /app/share/icons/hicolor/scalable/apps/com.nerfarrow.thrivePaint.svg
+      - install -Dm644 app/desktop/com.nerfarrow.thrivePaint.xml /app/share/mime/packages/com.nerfarrow.thrivePaint.xml
+      - install -Dm644 flatpak/com.nerfarrow.thrivePaint.metainfo.xml /app/share/metainfo/com.nerfarrow.thrivePaint.metainfo.xml
+    sources:
+      - type: dir
+        path: ..
+        skip: [build, build-dir, .flatpak-builder, .git, target]
+      - cargo-sources.json
