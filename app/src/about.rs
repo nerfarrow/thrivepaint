@@ -33,7 +33,7 @@ pub fn open(app: &Rc<App>) {
         .program_name("thrivePaint")
         .version(env!("CARGO_PKG_VERSION"))
         .logo_icon_name(crate::ID)
-        .comments("A paint program for thriveOS: layers, adjustments and effects, .pdn files, and 3D models to turn, paint on and print.")
+        .comments("A paint program for Linux: layers, adjustments and effects, .pdn files, and 3D models to turn, paint on and print.")
         .website("https://github.com/nerfarrow/thrivepaint")
         .website_label("Its source code")
         .license_type(gtk::License::Gpl30)
