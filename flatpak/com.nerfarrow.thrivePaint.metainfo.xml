@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.nerfarrow.thrivePaint</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>thrivePaint</name>
+  <summary>Draw, and edit pictures in layers</summary>
+  <developer id="com.nerfarrow">
+    <name>nerfarrow</name>
+  </developer>
+  <description>
+    <p>
+      A paint program with Paint.NET's layout, tools and keyboard shortcuts, which opens and saves
+      Paint.NET's own files (.pdn), layers and all. It was written from nothing: it is not Paint.NET
+      and has no connection with it or its makers.
+    </p>
+    <ul>
+      <li>Pictures in layers, with blend modes, and selections that add, subtract, intersect and invert</li>
+      <li>Paintbrush, pencil, shapes, gradients, text, clone stamp, recolor and the rest, with pen pressure</li>
+      <li>Adjustments and effects, previewed as they are set; the slowest run on the graphics card</li>
+      <li>.pdn, PNG, JPEG, WebP, AVIF, HEIC, JPEG XL, JPEG XR, TIFF, BMP, GIF, TGA and DDS, with color profiles</li>
+      <li>3D models (STL, OBJ, 3MF, STEP and more) to turn, paint on, reshape and save for 3D printing</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.nerfarrow.thrivePaint.desktop</launchable>
+  <url type="homepage">https://github.com/nerfarrow/thrivepaint</url>
+  <url type="bugtracker">https://github.com/nerfarrow/thrivepaint/issues</url>
+  <url type="vcs-browser">https://github.com/nerfarrow/thrivepaint</url>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <provides>
+    <binary>thrivepaint</binary>
+  </provides>
+  <releases>
+    <release version="0.16.3" date="2026-12-22"/>
+  </releases>
+</component>

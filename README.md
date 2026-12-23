@@ -31,8 +31,10 @@ For **Debian 13 (trixie)** on a 64-bit PC: build the package as below, then
 sudo apt install ./build/thrivepaint_VERSION_amd64.deb
 ```
 
-apt brings what it needs with it. Other distributions and other kinds of computer have no package
-yet; it needs libraries as new as Debian 13's (GTK 4.18 among them).
+apt brings what it needs with it.
+
+**Every other distribution** (Ubuntu, Fedora, Mint, Arch, openSUSE, ...): the Flatpak. How to get it
+running is in [FLATPAK.md](FLATPAK.md). It isn't on Flathub yet.
 
 ## Building
 

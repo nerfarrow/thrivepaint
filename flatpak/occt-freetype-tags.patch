@@ -1,0 +1,15 @@
+FreeType 2.13.3 made an outline's tags unsigned char; Open CASCADE 7.8.1 still takes them as char
+(fixed after 7.8.1). Every use goes through FT_CURVE_TAG, which keeps the low two bits, so the
+pointer takes whichever type FreeType gives.
+
+--- a/src/StdPrs/StdPrs_BRepFont.cxx
++++ b/src/StdPrs/StdPrs_BRepFont.cxx
+@@ -457,7 +457,7 @@
+   for (short aContour = 0, aStartIndex = 0; aContour < anOutline->n_contours; ++aContour)
+   {
+     const FT_Vector* aPntList = &anOutline->points[aStartIndex];
+-    const char* aTags      = &anOutline->tags[aStartIndex];
++    const auto* aTags      = &anOutline->tags[aStartIndex];
+     const short anEndIndex = anOutline->contours[aContour];
+     const short aPntsNb    = (anEndIndex - aStartIndex) + 1;
+     aStartIndex = anEndIndex + 1;

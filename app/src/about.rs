@@ -59,7 +59,10 @@ pub fn open(app: &Rc<App>) {
 fn system(card: &str) -> String {
     let read = |p: &str| std::fs::read_to_string(p).unwrap_or_default();
     let field = |text: &str, key: &str| text.lines().find_map(|l| l.strip_prefix(key)).map(|v| v.trim_start_matches([' ', '\t', ':', '=']).trim().trim_matches('"').to_string());
-    let os = field(&read("/etc/os-release"), "PRETTY_NAME").unwrap_or_else(|| "Linux".into());
+    // In a Flatpak /etc is the runtime's, and the computer's own is under /run/host.
+    let flatpak = std::path::Path::new("/.flatpak-info").exists();
+    let os = ["/run/host/os-release", "/etc/os-release"].iter().filter(|p| flatpak || **p == "/etc/os-release").find_map(|p| field(&read(p), "PRETTY_NAME")).unwrap_or_else(|| "Linux".into());
+    let os = if flatpak { format!("{os}, in a Flatpak") } else { os };
     let kernel = read("/proc/sys/kernel/osrelease");
     let memory = field(&read("/proc/meminfo"), "MemTotal").and_then(|v| v.split_whitespace().next()?.parse::<f64>().ok());
     let memory = memory.map_or("not known".into(), |kb| format!("{:.1} GB", kb / 1024.0 / 1024.0));
