@@ -1,0 +1,27 @@
+[package]
+name = "thrivepaint-readers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Small programs for thrivePaint: two that read 3D models with Debian's Assimp and Open CASCADE, one that cuts and joins solids with Manifold."
+
+[[bin]]
+name = "read-scene"
+path = "src/scene.rs"
+test = false
+
+[[bin]]
+name = "read-cad"
+path = "src/cad.rs"
+test = false
+
+[[bin]]
+name = "join-solids"
+path = "src/solid.rs"
+test = false
+
+[build-dependencies]
+cc = "1"

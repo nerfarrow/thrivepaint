@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=thrivePaint
+GenericName=Paint Program
+Comment=Draw, and edit pictures in layers
+Exec=thrivepaint %F
+Icon=com.nerfarrow.thrivePaint
+Terminal=false
+Categories=Graphics;2DGraphics;RasterGraphics;GTK;
+Keywords=paint;draw;image;picture;photo;layers;pdn;png;jpeg;webp;avif;heic;jxl;tiff;gif;bmp;
+MimeType=image/x-pdn;image/png;image/jpeg;image/bmp;image/gif;image/webp;image/avif;image/heif;image/jxl;image/tiff;image/x-tga;image/x-dds;image/jxr;image/vnd.ms-photo;
+StartupNotify=true

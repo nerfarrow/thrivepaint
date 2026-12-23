@@ -1,0 +1,35 @@
+[package]
+name = "thrivepaint-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "thrivePaint's picture engine: layers, blending, brush, selections, undo, files. No window."
+
+[dependencies]
+rayon = "1"
+flate2 = "1"
+# 4.2 and later need a newer compiler than Debian 13 has.
+i_overlay = "~4.1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif", "tga"] }
+png = "0.18"
+gif = "0.14"
+simd-adler32 = "0.3"
+# Reads BC1 to BC7 blocks (DDS files): MIT, no dependencies of its own.
+bcdec_rs = "0.2"
+# Effects on the graphics card, through Vulkan (MIT or Apache 2.0). 27 and later need a newer compiler.
+wgpu = { version = "~26.0", optional = true, default-features = false, features = ["vulkan", "wgsl", "std", "parking_lot"] }
+pollster = { version = "0.4", optional = true }
+
+[features]
+gpu = ["dep:wgpu", "dep:pollster"]
+
+[[example]]
+name = "card"
+required-features = ["gpu"]
+
+[build-dependencies]
+cc = "1"
+pkg-config = "0.3"

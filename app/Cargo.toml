@@ -1,0 +1,16 @@
+[package]
+name = "thrivepaint"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+thrivepaint-core = { path = "../core", features = ["gpu"] }
+gtk = { package = "gtk4", version = "0.10", features = ["v4_18"] }
+# Typed text as pixels.
+pangocairo = "0.21"
+# Where a letter ends when it is made of several (accents, emoji), and where words begin.
+unicode-segmentation = "1"

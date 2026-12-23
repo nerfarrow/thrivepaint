@@ -1,0 +1,108 @@
+/* thrive's look: near-black, quiet text, one green. */
+@define-color edge #2c2c2c;
+@define-color low #141414;
+@define-color high #1e1e1e;
+@define-color green #74ebae;
+
+window { background: #181818; color: #e8e6e0; font-size: 10pt; }
+.head, .options, .status { background: #181818; }
+.options { border-top: 1px solid @edge; border-bottom: 1px solid @edge; padding: 3px 6px; min-height: 32px; }
+.status { border-top: 1px solid @edge; padding: 1px 6px; min-height: 28px; }
+.status .numbers { color: #a3a3a3; font-feature-settings: "tnum"; }
+.desk { background: #262626; }
+.dim { color: #9a9a9a; }
+button.recent { padding: 4px 10px 4px 6px; border-radius: 5px; }
+button.recent .small { font-size: 8.5pt; }
+.small-text { font-size: 9pt; }
+.toolbar { padding: 1px 5px 4px 5px; background: none; }
+.toolbar separator { margin: 5px 4px; background: #333; }
+menubar { background: transparent; }
+menubar > item { padding: 3px 8px; min-height: 18px; }
+menubar > item:selected { color: @green; box-shadow: inset 0 -2px @green; }
+entry:focus-within, spinbutton:focus-within { outline-color: alpha(@green, .6); }
+
+button.tool { min-width: 26px; min-height: 26px; padding: 2px; border-radius: 5px; color: #e8e6e0; background: none; border: none; box-shadow: none; }
+button.tool:hover { background: #303030; }
+button.tool:checked { background: alpha(@green, .17); box-shadow: inset 0 0 0 1px alpha(@green, .55); }
+button.tool:disabled { color: alpha(#e8e6e0, .28); }
+button.finish { color: #101010; background: @green; padding: 2px 14px; min-height: 22px; }
+button.suggested, button.suggested-action { color: #101010; background: @green; border-color: transparent; text-shadow: none; }
+button.suggested:disabled { opacity: .4; }
+button.small-text { padding: 1px 7px; min-height: 20px; }
+.linked-tight { background: @low; border-radius: 5px; }
+
+dropdown > button { padding: 1px 8px; min-height: 22px; background: @low; border: 1px solid #3a3a3a; box-shadow: none; }
+dropdown popover listview row { padding: 5px 8px; min-height: 18px; }
+menubutton.choice > button, button.choice { padding: 1px 6px; min-height: 22px; background: @low; border: 1px solid #3a3a3a; box-shadow: none; }
+menubutton.choice arrow { min-width: 12px; min-height: 12px; }
+.board { padding: 4px; }
+.board button.tool { padding: 4px; }
+.board button.words { padding: 3px 12px; }
+.note { padding: 7px 8px 7px 14px; border-radius: 10px; }
+.board button.on { background: alpha(@green, .17); box-shadow: inset 0 0 0 1px alpha(@green, .55); }
+spinbutton, entry { min-height: 24px; background: @low; border: 1px solid #3a3a3a; box-shadow: none; }
+spinbutton.small > button { min-width: 18px; padding: 0 2px; border: none; }
+entry.small, spinbutton.small { min-height: 22px; font-size: 9pt; padding-left: 5px; padding-right: 0; }
+scale { padding: 4px 8px; }
+scale highlight { background: alpha(@green, .6); border: none; margin: 0; box-shadow: none; }
+scale trough { min-height: 3px; }
+scale slider { min-width: 13px; min-height: 13px; margin: -6px; background: #e8e6e0; border: none; border-radius: 7px; box-shadow: none; }
+check { min-width: 14px; min-height: 14px; background: @low; border: 1px solid #555; box-shadow: none; }
+check:checked { background: @green; border-color: @green; color: #101010; }
+
+.panel { background: @high; border: 1px solid #3c3c3c; border-radius: 8px; box-shadow: 0 3px 12px rgba(0, 0, 0, .5); transition: opacity 150ms ease-out; }
+.panel.faded { opacity: .75; }
+.panel-title { background: #2a2a2a; padding: 3px 4px 3px 9px; font-size: 9pt; font-weight: 600; color: #c9c7c1; }
+.panel-close { min-width: 18px; min-height: 18px; padding: 0; border-radius: 4px; }
+.panel-body { padding: 6px; }
+.panel-bar { padding-top: 5px; }
+.panel-grip { background: #2a2a2a; }
+.tool-grid button.tool { min-width: 30px; min-height: 28px; }
+.palette { border: 2px solid transparent; border-radius: 2px; }
+.palette.blink { border-color: @green; }
+menubutton.palette-menu > button { padding: 1px 3px; min-height: 22px; }
+
+list.rows { background: @low; }
+list.rows > row { padding: 3px 6px; min-height: 20px; border-radius: 0; font-size: 9.5pt; color: #e8e6e0; }
+list.rows > row:hover { background: #242424; }
+list.rows > row:selected { background: alpha(@green, .18); color: #fff; }
+list.rows > row.undone { color: #777; font-style: italic; }
+list.rows > row:drop(active) { box-shadow: inset 0 0 0 2px @green; }
+
+.strip { padding: 4px; }
+button.tab { padding: 3px; border-radius: 6px; background: none; border: 1px solid transparent; box-shadow: none; }
+button.tab:hover { background: #262626; }
+button.tab.on { background: alpha(@green, .14); border-color: alpha(@green, .6); }
+button.tab-close { min-width: 15px; min-height: 15px; padding: 0; margin: 1px; border-radius: 8px; background: #333; border: none; box-shadow: none; }
+button.tab-close:hover { background: #ef4444; }
+.unsaved { color: #f5a524; margin: 0 0 0 4px; font-size: 9pt; }
+
+button.anchor { padding: 0; background: @low; }
+button.anchor:checked { background: @green; }
+.dialog { background: #1c1c1c; }
+
+scale.knob highlight { background: none; }
+scale.knob trough { background-color: #444; }
+scale.knob marks.top { margin-bottom: 1px; }
+scale.knob mark indicator { min-height: 5px; background: #777; }
+.face:disabled { opacity: .4; }
+scale.hue trough, scale.vivid trough, scale.light trough, scale.warm trough, scale.tint trough { min-height: 5px; border: none; }
+scale.hue trough { background-image: linear-gradient(to right, #0ff, #00f, #f0f, #f00, #ff0, #0f0, #0ff); }
+scale.vivid trough { background-image: linear-gradient(to right, #8c8c8c, alpha(#8c8c8c, 0)), linear-gradient(to right, #0ff, #88f, #f0f, #f44, #fb0, #bf0, #0f0); }
+scale.light trough { background-image: linear-gradient(to right, #000, #fff); }
+scale.warm trough { background-image: linear-gradient(to right, #2f86e0, #e8e6e0, #f08a1d); }
+scale.tint trough { background-image: linear-gradient(to right, #ee74dc, #e8e6e0, #74e27c); }
+button.back { min-width: 22px; min-height: 22px; padding: 1px; }
+notebook, notebook > stack { background: none; border: none; }
+notebook > header { background: none; border-bottom: 1px solid #3a3a3a; padding: 0; }
+notebook > header tab { padding: 3px 12px; min-height: 22px; color: #a3a3a3; }
+notebook > header tab:checked { color: #e8e6e0; box-shadow: inset 0 -2px @green; }
+.page { padding-top: 6px; }
+.settings-side { background: @low; border: 1px solid #3a3a3a; border-radius: 6px; }
+.settings-list { background: none; }
+.settings-list > row { padding: 6px 10px; }
+.settings-page { margin-left: 4px; }
+.settings-page checkbutton { margin-top: 2px; }
+.settings-heading { font-weight: 600; margin-top: 8px; color: #c9c7c1; }
+.warn { color: #f5a524; }
+.mono { font-family: monospace; font-size: 9pt; padding: 6px 8px; }
