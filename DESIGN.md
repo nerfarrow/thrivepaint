@@ -3,7 +3,7 @@
 Notes for whoever works on it: where things are, and why they are done the way they are. How to build it
 and try it out is in the [README](README.md).
 
-A paint program for thriveOS with Paint.NET's layout, tools and shortcuts, written from
+A paint program for Linux with Paint.NET's layout, tools and shortcuts, written from
 nothing. Not a port and not a fork: what it does comes from Paint.NET's change log and
 manual, the `.pdn` format from Microsoft's public description of it (MS-NRBF). No decompiled
 code, and none of Paint.NET's icons, logo or name.

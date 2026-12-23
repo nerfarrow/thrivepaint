@@ -1,4 +1,4 @@
-//! thrivePaint: a paint program for thriveOS.
+//! thrivePaint: a paint program for Linux.
 
 mod about;
 mod adjust;

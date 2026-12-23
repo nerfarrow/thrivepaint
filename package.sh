@@ -36,7 +36,7 @@ Recommends: libocct-data-exchange-7.8, libvulkan1, mesa-vulkan-drivers | vulkan-
 Section: graphics
 Priority: optional
 Installed-Size: $(du -sk $d/usr | cut -f1)
-Description: paint program for thriveOS
+Description: paint program for Linux
  Draw, and edit pictures in layers. Opens and saves Paint.NET files (.pdn),
  PNG, JPEG, WebP, AVIF, HEIC, JPEG XL, JPEG XR, TIFF, BMP, GIF, TGA and DDS.
  Opens 3D models, paints on them, changes their shape and saves them (STL, OBJ, 3MF, PLY, glTF;

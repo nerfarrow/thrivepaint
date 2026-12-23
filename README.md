@@ -3,7 +3,7 @@
 A paint program for Linux, written in Rust with GTK 4. Its layout, tools and keyboard shortcuts
 follow Paint.NET's, and it opens and saves Paint.NET's own files (`.pdn`), layers and all.
 
-It was written from nothing, for thriveOS: not a port and not a fork.
+It was written from nothing, first for thriveOS: not a port and not a fork.
 What it does comes from Paint.NET's manual and change log and from using the program, the `.pdn`
 format from Microsoft's public description of the format underneath it (MS-NRBF). It has none of
 Paint.NET's code, icons or logo, and no connection with Paint.NET or its makers.

@@ -1253,7 +1253,7 @@ dependencies = [
 
 [[package]]
 name = "thrivepaint"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "gtk4",
  "pangocairo",
@@ -1263,7 +1263,7 @@ dependencies = [
 
 [[package]]
 name = "thrivepaint-core"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "bcdec_rs",
  "cc",
@@ -1281,7 +1281,7 @@ dependencies = [
 
 [[package]]
 name = "thrivepaint-readers"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "cc",
 ]

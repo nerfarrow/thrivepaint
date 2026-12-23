@@ -35,6 +35,7 @@
     <binary>thrivepaint</binary>
   </provides>
   <releases>
+    <release version="0.16.4" date="2026-12-23"/>
     <release version="0.16.3" date="2026-12-22"/>
   </releases>
 </component>
